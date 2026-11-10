@@ -1,0 +1,11 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "local/debian-base" 
+  config.vm.synced_folder "src/", "/srv/website"
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+  config.vm.define "debian-vm10" do |machine|
+   machine.vm.hostname = "debian-vm10"
+   machine.vm.provider "virtualbox" do |vb|
+    vb.name = "debian-vm10"
+    end
+  end
+end

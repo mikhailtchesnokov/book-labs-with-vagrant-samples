@@ -1,0 +1,14 @@
+LAB    = ENV.fetch("LAB_NAME", "lab-11")
+MEMORY = Integer(ENV.fetch("LAB_MEMORY", "2048"))
+CPUS   = ENV.fetch("LAB_CPUS", "2").to_i
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "local/debian-base"
+  config.vm.define "web" do |machine|
+    machine.vm.provider "virtualbox" do |vb|
+      vb.name   = "#{LAB}-web"
+      vb.memory = MEMORY
+      vb.cpus   = CPUS
+    end
+  end
+end

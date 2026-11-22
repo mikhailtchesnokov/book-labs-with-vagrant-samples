@@ -1,0 +1,22 @@
+require_relative "Defaults"
+require_relative "Data"
+
+LAB = "lab-15"
+
+Vagrant.configure("2") do |config|
+  WEBPOOL.each do |name, settings|
+    config.vm.define name do |web|
+      web.vm.hostname = "#{LAB}-#{name}"
+      web.vm.provider "virtualbox" do |vb|
+        vb.name = "#{LAB}-#{name}"
+        vb.memory = settings[:memory]
+      end
+    end
+  end
+  config.vm.define "lb" do |lb|
+    lb.vm.hostname = "#{LAB}-lb"
+    lb.vm.provider "virtualbox" do |vb|
+      vb.name = "#{LAB}-lb"
+    end
+  end
+end

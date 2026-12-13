@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+sudo apt-get update
+sudo apt-get install -y nginx
+sudo systemctl start nginx 2>/dev/null || sudo nginx
